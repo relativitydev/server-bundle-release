@@ -66,6 +66,5 @@ Use the `DefaultBuildExclusions` instance setting to stop the failing component 
 
 > [!IMPORTANT]
 > An excluded component sends no telemetry to Environment Watch, so its dashboards and alerts stop receiving data. Once the underlying issue is fixed, clear the `DefaultBuildExclusions` value and restart the component again.
-
-> [!NOTE]
+>
 > The same release adds the `DefaultBuildInclusions` instance setting in the same section. When it has entries, only the listed components bootstrap the Open Telemetry SDK. If a component is listed in both settings, the exclusion wins.
