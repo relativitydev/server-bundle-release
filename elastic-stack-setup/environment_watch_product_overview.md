@@ -94,7 +94,7 @@ The Open Telemetry SDK is used to submit metrics to the Open Telemetry collector
 
 ##### Open Telemetry SDK Bootstrapping Failures
 
-Starting in Relativity Server 2026, if a custom page, event handler, or web application logs an error such as "Failed to build the Open Telemetry providers" while bootstrapping the Open Telemetry SDK, see [Open Telemetry SDK Bootstrapping Troubleshooting](./troubleshooting/opentelemetry-sdk-troubleshooting.md).
+Starting in Relativity Server 2026, if a custom page, event handler, or web application logs the warning "Failed to build the Open Telemetry providers by default" while bootstrapping the Open Telemetry SDK, see [Open Telemetry SDK Bootstrapping Troubleshooting](./troubleshooting/opentelemetry-sdk-troubleshooting.md).
 
 #### Visualization Frontend
 
