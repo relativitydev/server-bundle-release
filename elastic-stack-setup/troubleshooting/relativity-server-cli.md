@@ -47,7 +47,7 @@ Expected Output:
   "cluster_name" : "elasticsearch",
   "cluster_uuid" : "cDjTYvMhQROh26bHJZV8hw",
   "version" : {
-    "number" : "9.5.5",
+    "number" : "9.5.7",
     "build_flavor" : "default",
     "build_type" : "zip",
     "build_hash" : "48acba663b09e70b115dd879329141506c377890",
