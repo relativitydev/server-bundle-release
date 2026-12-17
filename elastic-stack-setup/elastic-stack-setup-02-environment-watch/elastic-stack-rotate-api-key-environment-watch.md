@@ -9,7 +9,7 @@ The `rotate-api-key` command creates a new Elasticsearch API key, persists it to
 
 ## Which keys are rotated
 
-Environment Watch setup creates three API keys on two Elasticsearch clusters. Choose the key to rotate with the `--cluster` option or from the menu.
+Setup creates up to three API keys on two Elasticsearch clusters (`rel-datagrid` only when Data Grid Audit is set up). Choose the key to rotate with the `--cluster` option or from the menu.
 
 | Choice | Key rotated | Elasticsearch cluster | Used by |
 |--------|-------------|-----------------------|---------|
@@ -34,7 +34,7 @@ For each run, the CLI creates the new key, validates it, invalidates the old key
 | Flag | Short alias | Description | Default |
 |------|-------------|-------------|---------|
 | `--cluster <value>` | `-c` | The key to rotate. Valid values: `rel-cluster-infrawatch` (rotates the `rel-infrawatch` key), `rel-cluster-datagrid` (rotates the `rel-datagrid` key), `rel-cluster-alerts` (rotates the `rel-alerts` key on the InfraWatch cluster). The value is not case-sensitive | Prompted interactively |
-| `--quiet` | | Suppress confirmation and expiry prompts; auto-confirms with the default 180-day expiry. Use together with `--cluster` for fully unattended execution. The validity period cannot be changed in quiet mode; to use a different number of days, run the command interactively | `false` |
+| `--quiet` | | Suppress confirmation and expiry prompts; auto-confirms with the default 180-day expiry. Requires `--cluster`. The validity period cannot be changed in quiet mode; to use a different number of days, run the command interactively | `false` |
 | `--dryrun` | | Preview what would happen without making any changes to Elasticsearch or the Secret Store | `false` |
 
 ## When to rotate
@@ -141,7 +141,7 @@ C:\Server.Bundle.x.y.z\relsvr.exe rotate-api-key -c rel-cluster-alerts
 
 ### Quiet mode (automated / scripted rotation)
 
-Combining `--quiet` with `--cluster` suppresses all prompts, auto-confirms the rotation, and uses the default 180-day expiry. This is suitable for scheduled or unattended scripts. Without `--cluster`, the CLI still asks which key to rotate.
+Combining `--quiet` with `--cluster` suppresses all prompts, auto-confirms the rotation, and uses the default 180-day expiry. This is suitable for scheduled or unattended scripts. Quiet mode requires `--cluster`: without it, the CLI cannot show the selection menu, so the command fails with `This operation requires input and is not supported in quiet/automation mode.` and exits with exit code 2.
 
 ```
 C:\Server.Bundle.x.y.z\relsvr.exe rotate-api-key --quiet --cluster rel-cluster-alerts
@@ -220,7 +220,7 @@ Could not retrieve current state: <reason>. Proceed with caution.
 Error: <details>
 ```
 
-A dry run does not detect this, because it does not call Elasticsearch to rotate the key.
+A dry run shows the same warning but still reports that the key would be rotated, because it does not call Elasticsearch to rotate the key.
 
 To create the `rel-alerts` key, run `relsvr setup` again and choose **Rerun Setup**. See [Set up Environment Watch using the Relativity Server CLI](./elastic-stack-setup-02-environment-watch.md).
 
