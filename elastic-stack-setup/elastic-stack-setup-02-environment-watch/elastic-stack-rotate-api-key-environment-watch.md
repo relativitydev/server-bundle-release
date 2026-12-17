@@ -23,7 +23,7 @@ Each key is rotated on its own: the CLI creates the new key, validates it, inval
 
 ## Prerequisites
 
-- The Server-bundle zip file has been downloaded and extracted to `C:\Server.Bundle.x.y.z`
+- The Server-bundle zip file, which contains the Relativity Server CLI (`relsvr.exe`), has been downloaded ([download link](https://github.com/relativitydev/server-bundle-release/releases)) and extracted to `C:\Server.Bundle.x.y.z`
 - Access to the Relativity Secret Store (Whitelisted for Secret Store access. Please see [here](https://help.relativity.com/Server2025/Content/System_Guides/Secret_Store/Secret_Store.htm#Configuringclients) for information on whitelisting.)
 - Elasticsearch is running and accessible
 - The initial Environment Watch setup has been completed. See [Set up Environment Watch using the Relativity Server CLI](./elastic-stack-setup-02-environment-watch.md)
