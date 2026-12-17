@@ -25,6 +25,7 @@ For each run, the CLI creates the new key, validates it, invalidates the old key
 ## Prerequisites
 
 - The Server-bundle zip file, which contains the Relativity Server CLI (`relsvr.exe`), has been downloaded ([download link](https://github.com/relativitydev/server-bundle-release/releases)) and extracted to `C:\Server.Bundle.x.y.z`
+- Relativity Server CLI version 102.1.17 or later. The `rotate-api-key` command was added in 102.1.17. Keep the CLI on the same version as Environment Watch: if Environment Watch is older, upgrade Environment Watch and use the matching CLI. The `rel-cluster-alerts` choice requires version 102.1.62 or later.
 - Access to the Relativity Secret Store (Whitelisted for Secret Store access. Please see [here](https://help.relativity.com/Server2025/Content/System_Guides/Secret_Store/Secret_Store.htm#Configuringclients) for information on whitelisting.)
 - Elasticsearch is running and accessible
 - The initial Environment Watch setup has been completed. See [Set up Environment Watch using the Relativity Server CLI](./elastic-stack-setup-02-environment-watch.md)
