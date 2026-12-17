@@ -91,13 +91,13 @@ See [Configure Elasticsearch ILM Retention using the Relativity Server CLI](./ew
 
 ## API Key Expiry and Rotation
 
-The setup creates Elasticsearch API keys that are valid for 180 days by default: `rel-infrawatch` (used by the Environment Watch monitoring agents) and `rel-alerts` (used by Relativity Alerts) on the InfraWatch cluster, and `rel-datagrid` on the DataGrid cluster if Data Grid Audit is set up. Rotate the keys before they expire to avoid authentication failures. The `rotate-api-key` command rotates both `rel-infrawatch` and `rel-alerts` when run for the InfraWatch cluster:
+The setup creates Elasticsearch API keys that are valid for 180 days by default: `rel-infrawatch` (used by the Environment Watch monitoring agents) and `rel-alerts` (used by Relativity Alerts) on the InfraWatch cluster, and `rel-datagrid` on the DataGrid cluster if Data Grid Audit is set up. Rotate the keys before they expire to avoid authentication failures. The `rotate-api-key` command rotates one key per run: `--cluster rel-cluster-infrawatch` rotates `rel-infrawatch`, `--cluster rel-cluster-datagrid` rotates `rel-datagrid`, and `--cluster rel-cluster-alerts` rotates `rel-alerts`. For example:
 
 ```
-C:\Server.Bundle.x.y.z\relsvr.exe rotate-api-key --cluster rel-cluster-infrawatch
+C:\Server.Bundle.x.y.z\relsvr.exe rotate-api-key --cluster rel-cluster-alerts
 ```
 
-See [Rotate an Elasticsearch API Key using the Relativity Server CLI](./elastic-stack-rotate-api-key-environment-watch.md) for full instructions, including quiet mode for scripted rotation, the services to restart afterwards, and how to verify the new keys in Kibana and the Secret Store.
+See [Rotate an Elasticsearch API Key using the Relativity Server CLI](./elastic-stack-rotate-api-key-environment-watch.md) for full instructions, including quiet mode for scripted rotation, the services to restart afterwards, and how to verify the new key in Kibana and the Secret Store.
 
 ## Next Steps
 
