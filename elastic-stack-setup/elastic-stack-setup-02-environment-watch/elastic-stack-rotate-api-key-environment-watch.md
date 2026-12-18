@@ -225,6 +225,9 @@ A dry run shows the same warning but still reports that the key would be rotated
 
 To create the `rel-alerts` key, run `relsvr setup` again and choose **Rerun Setup**. See [Set up Environment Watch using the Relativity Server CLI](./elastic-stack-setup-02-environment-watch.md).
 
+> [!NOTE]
+> Rerunning a setup creates new API keys. **Rerun Setup** for Environment Watch creates a new `rel-infrawatch` key as well as the `rel-alerts` key. **Rerun Setup** for Data Grid creates a new `rel-datagrid` key. The new keys are saved to the Secret Store. The previous keys are not invalidated and stay active until they expire.
+
 ### Invalid cluster value
 
 If an unrecognized value is passed to `--cluster`, the CLI rejects it immediately and lists the valid options.

@@ -145,6 +145,7 @@ Your "Alert Manager" agent might have exceeded the interval. Please follow below
 
 1. Missing Setup of Elastic/Kibana/APM Servers.
 2. Relativity Server CLI First-Time Setup not executed properly.
+3. The `rel-alerts` API key has expired or was rotated. See [Issue 9](#issue-9-relativity-alerts-stops-loading-data-from-elasticsearch-and-the-an-error-occurred-while-making-an-http-request-to-the-elasticsearch-server-please-verify-the-api-key-if-the-api-key-is-expired-or-invalid-run-the-relativity-server-cli-again-to-generate-a-new-api-key-error-is-displayed).
 
 **Troubleshooting Steps:**
 
@@ -172,7 +173,7 @@ Your "Alert Manager" agent might have exceeded the interval. Please follow below
 **Troubleshooting Steps:**
 1. Please execute the Relativity Server CLI first time setup again to resolve this issue.
 
-#### Issue 9: Relativity Alerts stops loading data from Elasticsearch after it was working
+#### Issue 9: Relativity Alerts stops loading data from Elasticsearch, and the "An error occurred while making an HTTP request to the Elasticsearch server. Please verify the API key. If the API key is expired or invalid, run the Relativity Server CLI again to generate a new API key." error is displayed.
 
 **Causes:**
 
