@@ -145,6 +145,7 @@ Your "Alert Manager" agent might have exceeded the interval. Please follow below
 
 1. Missing Setup of Elastic/Kibana/APM Servers.
 2. Relativity Server CLI First-Time Setup not executed properly.
+3. The `rel-alerts` API key has expired or was rotated. See [Issue 9](#issue-9-relativity-alerts-stops-loading-data-from-elasticsearch-and-the-an-error-occurred-while-making-an-http-request-to-the-elasticsearch-server-please-verify-the-api-key-if-the-api-key-is-expired-or-invalid-run-the-relativity-server-cli-again-to-generate-a-new-api-key-error-is-displayed).
 
 **Troubleshooting Steps:**
 
@@ -171,3 +172,23 @@ Your "Alert Manager" agent might have exceeded the interval. Please follow below
 
 **Troubleshooting Steps:**
 1. Please execute the Relativity Server CLI first time setup again to resolve this issue.
+
+#### Issue 9: Relativity Alerts stops loading data from Elasticsearch, and the "An error occurred while making an HTTP request to the Elasticsearch server. Please verify the API key. If the API key is expired or invalid, run the Relativity Server CLI again to generate a new API key." error is displayed.
+
+**Causes:**
+
+1. The `rel-alerts` Elasticsearch API key that Relativity Alerts uses to connect to Elasticsearch has expired. Keys created by the Relativity Server CLI setup are valid for 180 days by default.
+2. The `rel-alerts` key was rotated or invalidated, and the **kCura EDDS Agent Manager** service was not restarted afterwards, so Relativity Alerts is still using the old key. Without a restart, the Alert Manager agent reads the new key within 60 minutes.
+
+**Troubleshooting Steps:**
+
+1. In Kibana, check whether the **Elasticsearch API Key – Expiring Within 30 Days** alert is active, or open **Stack Management** > **Security** > **API keys** and check the expiry of the `rel-alerts` key.
+2. If the key has expired or is about to expire, rotate it by running the `rotate-api-key` command with the `rel-cluster-alerts` choice. This rotates only the `rel-alerts` key:
+
+    ```
+    C:\Server.Bundle.x.y.z\relsvr.exe rotate-api-key --cluster rel-cluster-alerts
+    ```
+
+    See [Rotate an Elasticsearch API Key using the Relativity Server CLI](../elastic-stack-setup-02-environment-watch/elastic-stack-rotate-api-key-environment-watch.md) for full instructions.
+3. Restart the **kCura EDDS Agent Manager** service on the server that runs the **Alert Manager** agent. See [After the rotation](../elastic-stack-setup-02-environment-watch/elastic-stack-rotate-api-key-environment-watch.md#after-the-rotation).
+4. Verify the new key as described in [Verify the rotation](../elastic-stack-setup-02-environment-watch/elastic-stack-rotate-api-key-environment-watch.md#verify-the-rotation).

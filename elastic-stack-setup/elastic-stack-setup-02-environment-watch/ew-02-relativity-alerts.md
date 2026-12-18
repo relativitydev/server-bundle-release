@@ -94,6 +94,20 @@ To create a Kibana user and assign the custom Kibana role:
 
 You have reached the end of the setup process. If you are still running into any issues, please refer to the  [Troubleshooting Guides](../troubleshooting/environment_watch_troubleshooting.md) for further assistance.
 
+## API Key Expiry and Rotation
+
+Relativity Alerts connects to Elasticsearch with the `rel-alerts` API key that the Environment Watch setup creates on the InfraWatch cluster. The key is valid for 180 days by default. If it expires or is invalidated, Relativity Alerts loses access to Elasticsearch.
+
+Rotate the key before it expires by running the `rotate-api-key` command with the `rel-cluster-alerts` choice. This rotates only the `rel-alerts` key:
+
+```
+C:\Server.Bundle.x.y.z\relsvr.exe rotate-api-key --cluster rel-cluster-alerts
+```
+
+Then restart the **kCura EDDS Agent Manager** service on the server that runs the **Alert Manager** agent, so that Relativity Alerts uses the new key. Without a restart, the agent reads the new key within 60 minutes.
+
+See [Rotate an Elasticsearch API Key using the Relativity Server CLI](./elastic-stack-rotate-api-key-environment-watch.md) for full instructions, including how to verify the new key.
+
 ## Next Step
 
 [Click here for the next step](./ew-03-extensibility-configuration/ew-03-extensibility-configuration.md)
